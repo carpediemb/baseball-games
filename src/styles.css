@@ -1,0 +1,603 @@
+/* =========================
+   Reset / base
+   ========================= */
+*, *::before, *::after { box-sizing: border-box; }
+html, body, #root { margin: 0; padding: 0; min-height: 100%; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, "Helvetica Neue", sans-serif;
+  background: linear-gradient(180deg, #0b3d2e 0%, #0e2a1f 100%);
+  color: #f3f4f1;
+  font-size: 16px;
+  -webkit-tap-highlight-color: transparent;
+}
+button { font-family: inherit; cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: 0.5; }
+input { font-family: inherit; font-size: 16px; }
+h1, h2, h3 { margin: 0; }
+
+/* =========================
+   Screen container
+   ========================= */
+.screen {
+  max-width: 540px;
+  margin: 0 auto;
+  padding: 16px 16px 96px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* =========================
+   Header
+   ========================= */
+.app-header {
+  display: grid;
+  grid-template-columns: 60px 1fr 60px;
+  align-items: center;
+  margin-bottom: 4px;
+}
+.app-header h2 {
+  font-size: 18px;
+  text-align: center;
+  font-weight: 600;
+}
+.back-link {
+  background: none;
+  border: 0;
+  color: #ffd24c;
+  font-size: 15px;
+  padding: 8px 0;
+  text-decoration: none;
+  text-align: left;
+}
+
+/* =========================
+   Home
+   ========================= */
+.home {
+  justify-content: space-between;
+  text-align: center;
+  padding-top: 64px;
+}
+.hero { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.logo { font-size: 64px; }
+.home h1 { font-size: 36px; letter-spacing: 0.5px; }
+.tagline { opacity: 0.8; font-size: 16px; }
+.actions { padding-bottom: 32px; }
+
+/* =========================
+   Buttons
+   ========================= */
+.btn {
+  appearance: none;
+  border: 0;
+  background: #1f5d44;
+  color: #fff;
+  padding: 14px 18px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 16px;
+  transition: transform 0.08s ease, background 0.15s ease;
+}
+.btn:active:not(:disabled) { transform: scale(0.97); }
+.btn-primary {
+  background: #ffd24c;
+  color: #0b3d2e;
+}
+.btn-xl {
+  width: 100%;
+  padding: 18px 20px;
+  font-size: 18px;
+  border-radius: 14px;
+}
+
+.icon-btn {
+  background: transparent;
+  border: 0;
+  color: #c7c7c2;
+  font-size: 18px;
+  padding: 8px 10px;
+}
+.icon-btn:hover { color: #fff; }
+
+/* =========================
+   Card list (game/mode picker)
+   ========================= */
+.card-list { display: flex; flex-direction: column; gap: 12px; }
+.card {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.08);
+  color: inherit;
+  text-align: left;
+  border-radius: 14px;
+  padding: 18px;
+  font-family: inherit;
+}
+button.card { width: 100%; }
+.card.big { padding: 22px; }
+.card-title { font-size: 20px; font-weight: 700; margin-bottom: 6px; }
+.card-sub   { font-size: 14px; opacity: 0.85; }
+.warn { margin-top: 8px; font-size: 13px; color: #ffd24c; }
+.warn-card { background: rgba(255, 210, 76, 0.08); border-color: rgba(255, 210, 76, 0.25); }
+
+/* =========================
+   Add-player form
+   ========================= */
+.add-player {
+  display: flex;
+  gap: 8px;
+}
+.add-player input {
+  flex: 1;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.15);
+  background: rgba(255,255,255,0.06);
+  color: #fff;
+}
+.add-player input::placeholder { color: rgba(255,255,255,0.4); }
+
+.error { color: #ff8181; font-size: 14px; }
+.hint  { color: rgba(255,255,255,0.7); font-size: 14px; margin: 8px 0 0; }
+
+/* =========================
+   Player / pick list
+   ========================= */
+.player-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.player-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(255,255,255,0.05);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+.player-list li .name { font-weight: 500; display: inline-flex; align-items: center; gap: 8px; }
+.player-list li.empty { justify-content: center; color: rgba(255,255,255,0.55); font-style: italic; }
+
+.badge {
+  font-size: 11px;
+  background: rgba(255,210,76,0.2);
+  color: #ffd24c;
+  padding: 2px 6px;
+  border-radius: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+.badge.me { background: rgba(80, 180, 255, 0.2); color: #5cb6ff; }
+
+/* =========================
+   Pill row (player chips)
+   ========================= */
+.players-pill-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.pill {
+  background: rgba(255,255,255,0.08);
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+}
+
+/* =========================
+   Footer actions
+   ========================= */
+.footer-actions {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.section-title {
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: rgba(255,255,255,0.6);
+  font-weight: 600;
+  margin: 8px 0 -4px;
+}
+
+/* =========================
+   Invite (Lobby)
+   ========================= */
+.invite-label { font-size: 13px; color: rgba(255,255,255,0.7); margin-bottom: 6px; }
+.invite-url {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  background: rgba(0,0,0,0.25);
+  padding: 10px 12px;
+  border-radius: 8px;
+  word-break: break-all;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+.invite-actions { display: flex; gap: 8px; }
+.invite-actions .btn { flex: 1; }
+
+/* =========================
+   Moundball
+   ========================= */
+.points-banner {
+  background: rgba(0,0,0,0.25);
+  padding: 12px 14px;
+  border-radius: 10px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.pick-grid {
+  background: rgba(255,255,255,0.04);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.pick-grid-head, .pick-grid-row {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  gap: 6px;
+  align-items: center;
+  padding: 8px;
+}
+.pick-grid-head {
+  background: rgba(0,0,0,0.2);
+  font-size: 12px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.65);
+  letter-spacing: 0.5px;
+}
+.pick-grid-row + .pick-grid-row { border-top: 1px solid rgba(255,255,255,0.06); }
+.pick-grid-row .name { font-weight: 600; padding-left: 4px; }
+
+.pick-btn {
+  border: 0;
+  border-radius: 10px;
+  padding: 12px 0;
+  font-weight: 700;
+  font-size: 15px;
+  background: rgba(255,255,255,0.08);
+  color: #fff;
+  transition: background 0.15s ease;
+}
+.pick-btn.dirt.active   { background: #8b5a2b; color: #fff; }
+.pick-btn.grass.active  { background: #4caf50; color: #0b1f12; }
+.pick-btn.dirt:not(.active):not(:disabled):hover  { background: rgba(139,90,43,0.4); }
+.pick-btn.grass:not(.active):not(:disabled):hover { background: rgba(76,175,80,0.4); }
+.pick-btn.big { padding: 22px 0; font-size: 18px; }
+
+.my-pick-label { font-size: 13px; color: rgba(255,255,255,0.7); margin-bottom: 8px; }
+.my-pick-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pick-tag { font-size: 13px; opacity: 0.85; }
+
+.result-actions {
+  background: rgba(0,0,0,0.25);
+  border-radius: 12px;
+  padding: 12px;
+}
+.result-actions-label {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: rgba(255,255,255,0.65);
+  margin-bottom: 8px;
+  text-align: center;
+}
+.result-actions-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.big-result {
+  border: 0;
+  border-radius: 12px;
+  padding: 20px 0;
+  font-size: 18px;
+  font-weight: 800;
+  color: #fff;
+}
+.big-result.dirt  { background: #8b5a2b; }
+.big-result.grass { background: #2e7d32; }
+
+.last-result {
+  border-radius: 12px;
+  padding: 12px 14px;
+  border-left: 4px solid #ffd24c;
+  background: rgba(255,210,76,0.1);
+}
+.last-result.dirt  { border-color: #c08a55; background: rgba(192,138,85,0.15); }
+.last-result.grass { border-color: #4caf50; background: rgba(76,175,80,0.15); }
+.last-result.generic { border-color: #ffd24c; background: rgba(255,210,76,0.1); }
+.last-result-head { font-weight: 700; font-size: 15px; }
+.last-result-sub  { font-size: 13px; opacity: 0.85; margin-top: 2px; }
+
+/* =========================
+   Scoreboard
+   ========================= */
+.scoreboard {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.scoreboard li {
+  display: grid;
+  grid-template-columns: 28px 1fr auto;
+  align-items: center;
+  background: rgba(255,255,255,0.05);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+.scoreboard li.leader { background: rgba(255,210,76,0.15); }
+.scoreboard .rank { font-size: 12px; opacity: 0.6; font-weight: 700; }
+.scoreboard .name { font-weight: 600; }
+.scoreboard .score { font-variant-numeric: tabular-nums; font-size: 18px; font-weight: 800; }
+
+/* =========================
+   Number stepper / num-row
+   ========================= */
+.num-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 0;
+}
+.num-row + .num-row { border-top: 1px solid rgba(255,255,255,0.06); }
+.num-row label { font-weight: 500; }
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(0,0,0,0.25);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.step-btn {
+  border: 0;
+  background: rgba(255,255,255,0.08);
+  color: #fff;
+  width: 40px;
+  height: 40px;
+  font-size: 20px;
+  font-weight: 700;
+}
+.stepper input {
+  width: 56px;
+  height: 40px;
+  text-align: center;
+  background: transparent;
+  border: 0;
+  color: #fff;
+  font-weight: 700;
+  font-size: 16px;
+  -moz-appearance: textfield;
+}
+.stepper input::-webkit-outer-spin-button,
+.stepper input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
+/* =========================
+   Mini Fantasy — Draft
+   ========================= */
+.draft-turn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.onclock { font-size: 13px; color: rgba(255,255,255,0.6); text-transform: uppercase; letter-spacing: 0.5px; }
+.picker-name { font-size: 22px; font-weight: 800; }
+
+.batter-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.batter-tile {
+  border: 0;
+  background: rgba(255,255,255,0.07);
+  color: #fff;
+  border-radius: 12px;
+  padding: 18px 8px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: center;
+  min-height: 84px;
+  transition: background 0.15s ease;
+}
+.batter-tile:not(:disabled):hover { background: rgba(255,210,76,0.2); }
+.batter-tile.taken { background: rgba(255,255,255,0.03); color: rgba(255,255,255,0.7); }
+.batter-tile.taken.mine { background: rgba(80,180,255,0.18); color: #fff; }
+.batter-num { font-weight: 700; font-size: 15px; }
+.batter-owner { font-size: 11px; opacity: 0.85; }
+
+.draft-order {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.draft-order li {
+  background: rgba(255,255,255,0.05);
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.draft-order li.now { background: rgba(255,210,76,0.2); color: #ffd24c; font-weight: 700; }
+
+.pick-history {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+}
+.pick-history li {
+  display: grid;
+  grid-template-columns: 32px 1fr auto;
+  gap: 8px;
+  background: rgba(255,255,255,0.04);
+  border-radius: 8px;
+  padding: 6px 10px;
+}
+.pick-history li.empty { display: block; text-align: center; color: rgba(255,255,255,0.5); font-style: italic; }
+.pick-history .pick-no { opacity: 0.6; }
+.pick-history .batter  { opacity: 0.8; }
+
+/* =========================
+   Mini Fantasy — Play
+   ========================= */
+.current-batter-card { text-align: center; }
+.cb-label { font-size: 13px; color: rgba(255,255,255,0.7); text-transform: uppercase; letter-spacing: 0.5px; }
+.cb-num   { font-size: 32px; font-weight: 800; margin-top: 4px; }
+.cb-owner { font-size: 14px; margin-top: 4px; opacity: 0.9; }
+
+.atbat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.atbat-btn {
+  border: 0;
+  background: rgba(255,255,255,0.08);
+  color: #fff;
+  border-radius: 12px;
+  padding: 18px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  transition: background 0.15s ease;
+}
+.atbat-btn:hover { background: rgba(255,210,76,0.2); }
+.atbat-label { font-weight: 700; font-size: 15px; }
+.atbat-pts   { font-size: 12px; opacity: 0.75; }
+
+/* iOS safe-area for footer */
+@supports(padding: max(0px)) {
+  .screen { padding-bottom: max(96px, env(safe-area-inset-bottom)); }
+}
+
+/* =========================
+   Mini Fantasy — Batter renaming
+   ========================= */
+.batter-name-display { display: inline-flex; align-items: baseline; gap: 4px; }
+.batter-real-name    { font-weight: inherit; }
+.batter-pos {
+  font-size: 0.55em;
+  font-weight: 600;
+  opacity: 0.7;
+  padding: 0 4px;
+  border-radius: 4px;
+  background: rgba(255,255,255,0.12);
+  line-height: 1.2;
+}
+
+.batter-tile-wrap { position: relative; }
+.edit-batter-btn {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: rgba(0,0,0,0.35);
+  color: #fff;
+  font-size: 13px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+.edit-batter-btn:hover { background: rgba(255,210,76,0.5); }
+.edit-batter-btn.inline {
+  position: static;
+  display: inline-flex;
+  margin-left: 8px;
+  width: 28px;
+  height: 28px;
+  font-size: 15px;
+  vertical-align: middle;
+}
+.edit-batter-btn.small {
+  position: static;
+  width: 28px;
+  height: 28px;
+  margin-left: 6px;
+}
+
+/* Lineup list (Play screen) */
+.lineup-list {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+  display: grid;
+  gap: 6px;
+}
+.lineup-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 8px;
+  font-size: 14px;
+}
+.lineup-list li.now {
+  background: rgba(255,210,76,0.18);
+  outline: 1px solid rgba(255,210,76,0.4);
+}
+.lineup-name { font-weight: 600; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lineup-owner { opacity: 0.8; font-size: 13px; }
+.lineup-owner em { opacity: 0.6; font-style: italic; }
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 20px;
+}
+.modal-card {
+  background: #1c4a3a;
+  color: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+.modal-title { margin: 0 0 8px; font-size: 18px; }
+.modal-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(0,0,0,0.25);
+  color: #fff;
+  font-size: 16px;
+  margin-top: 12px;
+}
+.modal-input:focus { outline: 2px solid #ffd24c; outline-offset: 1px; }
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
